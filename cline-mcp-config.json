@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "searxng-casaos": {
+      "command": "node",
+      "args": [
+        "d:/Programs/AI/!MCPServers!/searXNG/searxng-mcp-server/index.js"
+      ],
+      "cwd": "d:/Programs/AI/!MCPServers!/searXNG/searxng-mcp-server",
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "description": "SearXNG search server for CasaOS instance",
+      "version": "1.0.0"
+    }
+  }
+}

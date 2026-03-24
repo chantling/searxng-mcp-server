@@ -1,0 +1,96 @@
+{
+  "mcpServers": {
+    "searxng-casaos": {
+      "command": "node",
+      "args": [
+        "d:/Programs/AI/!MCPServers!/searXNG/searxng-mcp-server/index.js"
+      ],
+      "cwd": "d:/Programs/AI/!MCPServers!/searXNG/searxng-mcp-server",
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "description": "SearXNG search server for CasaOS instance",
+      "version": "1.0.0",
+      "capabilities": {
+        "tools": [
+          {
+            "name": "search",
+            "description": "Search the web using CasaOS SearXNG instance",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "description": "The search query to use",
+                  "minLength": 1
+                },
+                "format": {
+                  "type": "string",
+                  "description": "Output format for search results",
+                  "default": "json",
+                  "enum": ["json", "csv", "rss"]
+                },
+                "language": {
+                  "type": "string",
+                  "description": "Language code for search results (e.g., en, es, fr)",
+                  "default": "en",
+                  "pattern": "^[a-z]{2}$"
+                },
+                "category": {
+                  "type": "string",
+                  "description": "Search category (general, images, videos, etc.)",
+                  "enum": ["general", "images", "videos", "news", "it", "science", "files"]
+                },
+                "time_range": {
+                  "type": "string",
+                  "description": "Time range for search results",
+                  "enum": ["day", "week", "month", "year"]
+                },
+                "safesearch": {
+                  "type": "string",
+                  "description": "Safe search level (0=off, 1=moderate, 2=strict)",
+                  "default": "0",
+                  "enum": ["0", "1", "2"]
+                },
+                "limit": {
+                  "type": "integer",
+                  "description": "Maximum number of results to return",
+                  "minimum": 1,
+                  "maximum": 100,
+                  "default": 10
+                }
+              },
+              "required": ["query"],
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "get_engines",
+            "description": "Get information about available search engines",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "format": {
+                  "type": "string",
+                  "description": "Output format",
+                  "default": "json",
+                  "enum": ["json"]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "health_check",
+            "description": "Check if the CasaOS SearXNG instance is accessible",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      }
+    }
+  }
+}

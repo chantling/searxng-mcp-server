@@ -1,0 +1,54 @@
+name: searxng
+services:
+  searxng:
+    cpu_shares: 90
+    command: []
+    container_name: searxng
+    deploy:
+      resources:
+        limits:
+          memory: 3915M
+    environment:
+      - SEARXNG_DEBUG=false
+      - SEARXNG_IMAGE_PROXY=true
+      - SEARXNG_MAX_REQUEST_TIMEOUT=60.0
+      - SEARXNG_REQUEST_TIMEOUT=10.0
+      - SEARXNG_SECRET_KEY=YOUR_SECRET_KEY_HERE
+    hostname: searxng
+    image: docker.io/searxng/searxng:latest
+    labels:
+      icon: https://icon.casaos.io/main/all/searxng.png
+    ports:
+      - target: 8080
+        published: "7888"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/searxng/config
+        target: /etc/searxng
+      - type: bind
+        source: /DATA/AppData/searxng/var/cache/searxng
+        target: /var/cache/searxng
+    devices: []
+    cap_add: []
+    networks:
+      - searxng-network
+    privileged: false
+networks:
+  searxng-network:
+    name: searxng-network
+    driver: bridge
+x-casaos:
+  author: self
+  category: self
+  hostname: ""
+  icon: https://icon.casaos.io/main/all/searxng.png
+  index: /
+  is_uncontrolled: false
+  port_map: "7888"
+  scheme: http
+  store_app_id: searxng
+  title:
+    custom: ""
+    en_us: searxng
